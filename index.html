@@ -5,64 +5,97 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <title>Mèo Lười Công Sở (@vn2h.kha)</title>
   <style>
-    :root{--bg:#0b1120;--card:#131c31;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#f97316;--accent2:#38bdf8}
+    :root{--bg:#0b1120;--card:#131c31;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#f97316;--accent2:#38bdf8;--hot:#ef4444}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding:20px 14px 48px}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding:18px 14px 48px}
     .wrap{max-width:480px;margin:0 auto}
-    .head{text-align:center;margin-bottom:18px}
-    .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent2);margin-bottom:10px}
+    .head{text-align:center;margin-bottom:16px}
+    .avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid var(--accent2);margin-bottom:8px}
     .handle{font-size:18px;font-weight:700;letter-spacing:-0.2px}
     .bio{font-size:13px;color:var(--muted);margin-top:4px}
-    .search-box{position:sticky;top:10px;z-index:10;margin-bottom:16px}
-    .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(19,28,49,0.95);backdrop-filter:blur(8px);color:var(--text);font-size:14px;outline:none}
+    .search-box{position:sticky;top:8px;z-index:10;margin-bottom:10px}
+    .search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(19,28,49,0.96);backdrop-filter:blur(8px);color:var(--text);font-size:14px;outline:none}
     .search:focus{border-color:var(--accent2)}
+    .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+    .cats::-webkit-scrollbar{display:none}
+    .cat{white-space:nowrap;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+    .cat.active{background:var(--accent2);color:#0b1120;border-color:var(--accent2)}
     .list{display:flex;flex-direction:column;gap:12px}
     .card{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;align-items:center}
+    .card.is-hot{border-color:rgba(249,115,22,0.55);box-shadow:0 6px 20px rgba(249,115,22,0.12)}
     .thumb{width:76px;height:76px;border-radius:10px;object-fit:contain;background:#0f172a;flex-shrink:0;padding:4px}
+    .thumb-ph{width:76px;height:76px;border-radius:10px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--accent2);flex-shrink:0}
     .info{flex:1;min-width:0}
-    .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent2);margin-bottom:2px}
-    .title{font-size:14px;font-weight:600;margin-bottom:4px}
+    .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+    .tag{font-size:11px;font-weight:700;color:var(--accent2)}
+    .hot-badge{font-size:10px;font-weight:800;background:rgba(239,68,68,0.18);color:#fca5a5;padding:2px 7px;border-radius:999px;border:1px solid rgba(239,68,68,0.35)}
+    .title{font-size:14px;font-weight:600;margin-bottom:3px}
     .note{font-size:12px;color:var(--muted);margin-bottom:8px}
-    .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px}
+    .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px}
     .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;display:none}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="head">
-      <img class="avatar" src="assets/avatar.jpg" alt="@vn2h.kha">
+      <img class="avatar" src="assets/avatar.jpg" alt="Mèo Lười Công Sở">
       <div class="handle">Mèo Lười Công Sở (@vn2h.kha)</div>
       <p class="bio">Sống sót qua 8 tiếng bằng cà phê, meme &amp; vài món đồ đỡ mệt ☕🐾</p>
     </header>
     <div class="search-box">
-      <input id="q" class="search" type="search" placeholder="Tìm tên sản phẩm hoặc mã (vd: #05, Dreame)...">
+      <input id="q" class="search" type="search" placeholder="Tìm nhanh tên món hoặc mã (vd: #145, Dreame)...">
     </div>
+    <nav id="cats" class="cats"></nav>
     <main id="list" class="list"></main>
     <div id="empty" class="empty">Không thấy món bạn tìm — thử từ khóa ngắn hơn nhé.</div>
   </div>
   <script>
-    const PRODUCTS = [{"bai":"145-ghe-tua-lung-99homelive","code":"#145","title":"Ghế Tựa Lưng Công Thái Học 99 HomeLive","note":"Chỉnh dáng ngồi, đỡ mỏi lưng văn phòng · 40k+ đã bán","image":"","url":"https://s.shopee.vn/2BGpWjoVVi","sub_id":"ig_20261130_meme01","added_at":"2026-11-30T07:56:50.687Z"},{"bai":"05-dreame-h12-pro","code":"#05","title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
+    const PRODUCTS = [{"bai":"145-ghe-tua-lung-99homelive","code":"#145","category":"Đồ bàn làm việc","hot":true,"title":"Ghế Tựa Lưng Công Thái Học 99 HomeLive","note":"Chỉnh dáng ngồi, đỡ mỏi lưng văn phòng · 40k+ đã bán","image":"","url":"https://s.shopee.vn/2BGpWjoVVi","sub_id":"ig_20261130_meme01","added_at":"2026-11-30T14:50:00.000Z"},{"bai":"05-dreame-h12-pro","code":"#05","category":"Đồ gia dụng","hot":false,"title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
     const listEl = document.getElementById('list');
     const emptyEl = document.getElementById('empty');
+    const catsEl = document.getElementById('cats');
     const qEl = document.getElementById('q');
+    const CATEGORIES = ['Tất cả', ...Array.from(new Set(PRODUCTS.map(p => p.category || 'Khác')))];
+    let activeCat = 'Tất cả';
+
+    function renderCats(){
+      catsEl.innerHTML = CATEGORIES.map(c => `<button class="cat ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+      catsEl.querySelectorAll('.cat').forEach(btn => btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat');
+        renderCats();
+        applyFilter();
+      }));
+    }
+
     function render(items){
       listEl.innerHTML = items.map(p => `
-        <article class="card">
-          ${p.image ? `<img class="thumb" src="${p.image}" alt="${p.title}" loading="lazy">` : ''}
+        <article class="card ${p.hot ? 'is-hot' : ''}">
+          ${p.image ? `<img class="thumb" src="${p.image}" alt="${p.title}" loading="lazy">` : `<div class="thumb-ph">${p.code}</div>`}
           <div class="info">
-            <span class="tag">${p.code} · Mới nhất</span>
+            <div class="badges">
+              <span class="tag">${p.code} · ${p.category || 'Đề xuất'}</span>
+              ${p.hot ? '<span class="hot-badge">🔥 Đang hot</span>' : ''}
+            </div>
             <h2 class="title">${p.title}</h2>
             <p class="note">${p.note}</p>
-            <a class="btn" href="${p.url}" target="_blank" rel="noopener">Xem giá trên Shopee →</a>
+            <a class="btn" href="${p.url}" target="_blank" rel="noopener">Xem giá ưu đãi Shopee →</a>
           </div>
         </article>`).join('');
       emptyEl.style.display = items.length ? 'none' : 'block';
     }
-    qEl.addEventListener('input', () => {
+
+    function applyFilter(){
       const k = qEl.value.trim().toLowerCase();
-      if (!k) return render(PRODUCTS);
-      render(PRODUCTS.filter(p => (p.code + ' ' + p.title + ' ' + p.note).toLowerCase().includes(k)));
-    });
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === 'Tất cả' || (p.category || 'Khác') === activeCat;
+        const matchKw = !k || (p.code + ' ' + p.title + ' ' + p.note + ' ' + (p.category || '')).toLowerCase().includes(k);
+        return matchCat && matchKw;
+      });
+      render(filtered);
+    }
+
+    qEl.addEventListener('input', applyFilter);
+    renderCats();
     render(PRODUCTS);
   </script>
 </body>
