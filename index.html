@@ -30,6 +30,9 @@
     .tag{font-size:11px;font-weight:700;color:var(--accent2)}
     .hot-badge{font-size:10px;font-weight:800;background:rgba(239,68,68,0.18);color:#fca5a5;padding:2px 7px;border-radius:999px;border:1px solid rgba(239,68,68,0.35)}
     .title{font-size:14px;font-weight:600;margin-bottom:3px}
+    .stats{display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:12px}
+    .price{font-weight:800;color:#fb923c}
+    .sold{color:#34d399;font-weight:600}
     .note{font-size:12px;color:var(--muted);margin-bottom:8px}
     .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px}
     .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;display:none}
@@ -50,7 +53,7 @@
     <div id="empty" class="empty">Không thấy món bạn tìm — thử từ khóa ngắn hơn nhé.</div>
   </div>
   <script>
-    const PRODUCTS = [{"category":"Đồ bàn làm việc","hot":true,"bai":"62-gia-do-laptop-ugreen","code":"#62","title":"Giá đỡ laptop nhôm Ugreen","note":"Nâng tầm mắt chống gù cổ vai gáy, gấp gọn mang đi làm","image":"assets/62-gia-do-laptop-ugreen.jpg","url":"https://s.shopee.vn/9fMqReECyA","sub_id":"ig_20261130_02","added_at":"2026-11-30T12:31:25.126Z"},{"bai":"145-ghe-tua-lung-99homelive","code":"#145","category":"Đồ bàn làm việc","hot":false,"title":"Ghế Tựa Lưng Công Thái Học 99 HomeLive","note":"Chỉnh dáng ngồi, đỡ mỏi lưng văn phòng · 40k+ đã bán","image":"assets/145-ghe-tua-lung-99homelive.jpg","url":"https://s.shopee.vn/2BGpWjoVVi","sub_id":"ig_20261130_meme01","added_at":"2026-11-30T14:50:00.000Z"},{"bai":"05-dreame-h12-pro","code":"#05","category":"Đồ gia dụng","hot":false,"title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
+    const PRODUCTS = [{"bai":"62-gia-do-laptop-ugreen","code":"#62","category":"Đồ bàn làm việc","hot":true,"title":"Giá đỡ laptop nhôm Ugreen","price":"Tham khảo Shopee","sold":"Chính hãng Mall","note":"Nâng tầm mắt chống gù cổ vai gáy, gấp gọn mang đi làm","image":"assets/62-gia-do-laptop-ugreen.jpg","url":"https://s.shopee.vn/9fMqReECyA","sub_id":"ig_20261130_02","added_at":"2026-11-30T12:31:15.266Z"},{"bai":"145-ghe-tua-lung-99homelive","code":"#145","category":"Đồ bàn làm việc","hot":false,"title":"Ghế Tựa Lưng Công Thái Học 99 HomeLive","price":"275.000đ","sold":"40k+ đã bán","note":"Chỉnh dáng ngồi, đỡ mỏi lưng văn phòng","image":"assets/145-ghe-tua-lung-99homelive.jpg","url":"https://s.shopee.vn/2BGpWjoVVi","sub_id":"ig_20261130_meme01","added_at":"2026-11-30T14:50:00.000Z"},{"bai":"05-dreame-h12-pro","code":"#05","category":"Đồ gia dụng","hot":false,"title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","price":"Chính hãng Dreame","sold":"Shop Mall","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
     const listEl = document.getElementById('list');
     const emptyEl = document.getElementById('empty');
     const catsEl = document.getElementById('cats');
@@ -77,6 +80,7 @@
               ${p.hot ? '<span class="hot-badge">🔥 Đang hot</span>' : ''}
             </div>
             <h2 class="title">${p.title}</h2>
+            ${(p.price || p.sold) ? `<div class="stats">${p.price ? `<span class="price">${p.price}</span>` : ''}${p.sold ? `<span class="sold">· ${p.sold}</span>` : ''}</div>` : ''}
             <p class="note">${p.note}</p>
             <a class="btn" href="${p.url}" target="_blank" rel="noopener">Xem giá ưu đãi Shopee →</a>
           </div>
