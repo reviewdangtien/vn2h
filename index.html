@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>@vn2h.kha · Review Công Nghệ & Gia Dụng</title>
+  <style>
+    :root{--bg:#0b1120;--card:#131c31;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#f97316;--accent2:#38bdf8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding:20px 14px 48px}
+    .wrap{max-width:480px;margin:0 auto}
+    .head{text-align:center;margin-bottom:18px}
+    .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent2);margin-bottom:10px}
+    .handle{font-size:18px;font-weight:700;letter-spacing:-0.2px}
+    .bio{font-size:13px;color:var(--muted);margin-top:4px}
+    .search-box{position:sticky;top:10px;z-index:10;margin-bottom:16px}
+    .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(19,28,49,0.95);backdrop-filter:blur(8px);color:var(--text);font-size:14px;outline:none}
+    .search:focus{border-color:var(--accent2)}
+    .list{display:flex;flex-direction:column;gap:12px}
+    .card{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;align-items:center}
+    .thumb{width:76px;height:76px;border-radius:10px;object-fit:contain;background:#0f172a;flex-shrink:0;padding:4px}
+    .info{flex:1;min-width:0}
+    .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent2);margin-bottom:2px}
+    .title{font-size:14px;font-weight:600;margin-bottom:4px}
+    .note{font-size:12px;color:var(--muted);margin-bottom:8px}
+    .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px}
+    .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;display:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <img class="avatar" src="assets/avatar.jpg" alt="@vn2h.kha">
+      <div class="handle">@vn2h.kha</div>
+      <p class="bio">Review đồ công nghệ &amp; gia dụng thực tế ⚙️🏠<br>Nói thẳng ưu/nhược điểm — không thổi phồng.</p>
+    </header>
+    <div class="search-box">
+      <input id="q" class="search" type="search" placeholder="Tìm tên sản phẩm hoặc mã (vd: #05, Dreame)...">
+    </div>
+    <main id="list" class="list"></main>
+    <div id="empty" class="empty">Không thấy món bạn tìm — thử từ khóa ngắn hơn nhé.</div>
+  </div>
+  <script>
+    const PRODUCTS = [{"bai":"05-dreame-h12-pro","code":"#05","title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
+    const listEl = document.getElementById('list');
+    const emptyEl = document.getElementById('empty');
+    const qEl = document.getElementById('q');
+    function render(items){
+      listEl.innerHTML = items.map(p => `
+        <article class="card">
+          ${p.image ? `<img class="thumb" src="${p.image}" alt="${p.title}" loading="lazy">` : ''}
+          <div class="info">
+            <span class="tag">${p.code} · Mới nhất</span>
+            <h2 class="title">${p.title}</h2>
+            <p class="note">${p.note}</p>
+            <a class="btn" href="${p.url}" target="_blank" rel="noopener">Xem giá trên Shopee →</a>
+          </div>
+        </article>`).join('');
+      emptyEl.style.display = items.length ? 'none' : 'block';
+    }
+    qEl.addEventListener('input', () => {
+      const k = qEl.value.trim().toLowerCase();
+      if (!k) return render(PRODUCTS);
+      render(PRODUCTS.filter(p => (p.code + ' ' + p.title + ' ' + p.note).toLowerCase().includes(k)));
+    });
+    render(PRODUCTS);
+  </script>
+</body>
+</html>
