@@ -281,7 +281,7 @@
       countEl.textContent = items.length + ' món';
       listEl.innerHTML = items.map(p => {
         const thumb = p.image
-          ? '<img class="thumb" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
+          ? '<img class="thumb" src="' + esc(p.image) + '" alt="' + esc(p.title) + '">'
           : '<div class="thumb-ph">' + esc(p.code) + '</div>';
         return '<article class="card">'
           + thumb
