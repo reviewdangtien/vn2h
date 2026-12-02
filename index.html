@@ -2,67 +2,243 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <title>Mèo Lười Công Sở (@vn2h.kha)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mèo Lười Công Sở — Góc đồ hay (@vn2h.kha)</title>
+  <meta name="description" content="Danh sách đồ bàn làm việc, ăn vặt giờ chiều và đồ gia dụng đã lọc sẵn của Mèo Lười Công Sở (@vn2h.kha).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#0b1120;--card:#131c31;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#f97316;--accent2:#38bdf8;--hot:#ef4444}
+    :root{
+      --paper:#F6F3EC;
+      --surface:#FFFFFF;
+      --well:#EFEAE0;
+      --ink:#1E1B18;
+      --muted:#6E675E;
+      --line:#E2DBD0;
+      --line-strong:#CFC5B6;
+      --accent:#C84B24;
+      --accent-hover:#A83A18;
+      --sage:#2C6648;
+      --tag-bg:#F3EDE2;
+    }
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding:18px 14px 48px}
-    .wrap{max-width:480px;margin:0 auto}
-    .head{text-align:center;margin-bottom:16px}
-    .avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid var(--accent2);margin-bottom:8px}
-    .handle{font-size:18px;font-weight:700;letter-spacing:-0.2px}
-    .bio{font-size:13px;color:var(--muted);margin-top:4px}
-    .search-box{position:sticky;top:8px;z-index:10;margin-bottom:10px}
-    .search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(19,28,49,0.96);backdrop-filter:blur(8px);color:var(--text);font-size:14px;outline:none}
-    .search:focus{border-color:var(--accent2)}
-    .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
-    .cats::-webkit-scrollbar{display:none}
-    .cat{white-space:nowrap;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
-    .cat.active{background:var(--accent2);color:#0b1120;border-color:var(--accent2)}
-    .list{display:flex;flex-direction:column;gap:12px}
-    .card{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;align-items:center}
-    .card.is-hot{border-color:rgba(249,115,22,0.55);box-shadow:0 6px 20px rgba(249,115,22,0.12)}
-    .thumb{width:76px;height:76px;border-radius:10px;object-fit:contain;background:#0f172a;flex-shrink:0;padding:4px}
-    .thumb-ph{width:76px;height:76px;border-radius:10px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--accent2);flex-shrink:0}
+    html{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+    body{
+      font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--paper);
+      color:var(--ink);
+      line-height:1.5;
+      padding:24px 16px 56px;
+    }
+    .wrap{max-width:560px;margin:0 auto}
+
+    /* Editorial creator masthead */
+    .masthead{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:20px;
+      margin-bottom:16px;
+    }
+    .mast-top{display:flex;align-items:center;gap:14px}
+    .avatar{
+      width:64px;height:64px;border-radius:50%;object-fit:cover;
+      border:1px solid var(--line-strong);background:var(--well);flex-shrink:0;
+    }
+    .eyebrow{
+      font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--accent);margin-bottom:2px;
+    }
+    .brand{
+      font-family:"Fraunces",Georgia,serif;
+      font-size:23px;font-weight:700;line-height:1.18;letter-spacing:-.02em;color:var(--ink);
+    }
+    .bio{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.55}
+    .socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+    .soc-link{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;
+      padding:6px 12px;border-radius:999px;background:var(--tag-bg);border:1px solid var(--line);
+      transition:border-color .15s,background .15s;
+    }
+    .soc-link:hover{border-color:var(--line-strong);background:#EAE3D5}
+
+    /* Sticky clean filter bar */
+    .controls{
+      position:sticky;top:0;z-index:20;
+      background:rgba(246,243,236,.94);
+      backdrop-filter:blur(8px);
+      padding:10px 0 8px;
+      margin-bottom:12px;
+    }
+    .search-wrap{position:relative;margin-bottom:10px}
+    .search-icon{
+      position:absolute;left:13px;top:50%;transform:translateY(-50%);
+      width:16px;height:16px;color:var(--muted);pointer-events:none;
+    }
+    .search{
+      width:100%;padding:10px 14px 10px 38px;
+      border-radius:12px;border:1px solid var(--line-strong);
+      background:var(--surface);color:var(--ink);
+      font-family:inherit;font-size:14px;outline:none;
+      transition:border-color .15s;
+    }
+    .search::placeholder{color:#958D82}
+    .search:focus{border-color:var(--ink)}
+
+    .cats{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:2px}
+    .cat{
+      white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+      font-family:inherit;font-size:12px;font-weight:600;
+      padding:6px 12px;border-radius:999px;cursor:pointer;
+      transition:all .15s;
+    }
+    .cat:hover{color:var(--ink);border-color:var(--line-strong)}
+    .cat.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+
+    /* Featured top pick */
+    .section-label{
+      display:flex;align-items:baseline;justify-content:space-between;
+      font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+      color:var(--muted);margin:6px 2px 10px;
+    }
+    .spotlight{
+      display:block;background:var(--surface);border:1px solid var(--line-strong);
+      border-radius:18px;padding:16px;margin-bottom:18px;
+      transition:transform .12s ease,border-color .15s;
+    }
+    .spot-inner{display:flex;gap:14px;align-items:flex-start}
+    .spot-thumb{
+      width:104px;height:104px;border-radius:12px;object-fit:contain;
+      background:var(--well);border:1px solid var(--line);padding:6px;flex-shrink:0;
+    }
+    .spot-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+    .code-pill{
+      font-size:11.5px;font-weight:700;color:var(--ink);
+      background:var(--tag-bg);border:1px solid var(--line);
+      padding:2px 8px;border-radius:6px;
+    }
+    .pick-tag{font-size:11.5px;font-weight:600;color:var(--accent)}
+    .spot-title{
+      font-family:"Fraunces",Georgia,serif;
+      font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:6px;
+    }
+    .stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;margin-bottom:6px}
+    .price{font-weight:700;color:var(--accent)}
+    .sold{color:var(--sage);font-weight:600}
+    .note{font-size:13px;color:var(--muted);line-height:1.45}
+    .spot-cta{
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      margin-top:14px;width:100%;padding:11px 16px;border-radius:11px;
+      background:var(--ink);color:#FFFFFF;text-decoration:none;
+      font-size:13.5px;font-weight:600;transition:background .15s;
+    }
+    .spot-cta:hover{background:var(--accent)}
+
+    /* Regular curated list */
+    .list{display:flex;flex-direction:column;gap:10px}
+    .card{
+      display:flex;gap:13px;align-items:flex-start;
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:16px;padding:13px;
+      transition:border-color .15s;
+    }
+    .card:hover{border-color:var(--line-strong)}
+    .thumb{
+      width:82px;height:82px;border-radius:11px;object-fit:contain;
+      background:var(--well);border:1px solid var(--line);padding:5px;flex-shrink:0;
+    }
+    .thumb-ph{
+      width:82px;height:82px;border-radius:11px;background:var(--well);border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:14px;color:var(--ink);flex-shrink:0;
+    }
     .info{flex:1;min-width:0}
     .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
-    .tag{font-size:11px;font-weight:700;color:var(--accent2)}
-    .hot-badge{font-size:10px;font-weight:800;background:rgba(239,68,68,0.18);color:#fca5a5;padding:2px 7px;border-radius:999px;border:1px solid rgba(239,68,68,0.35)}
-    .title{font-size:14px;font-weight:600;margin-bottom:3px}
-    .stats{display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:12px}
-    .price{font-weight:800;color:#fb923c}
-    .sold{color:#34d399;font-weight:600}
-    .note{font-size:12px;color:var(--muted);margin-bottom:8px}
-    .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px}
-    .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 0;display:none}
+    .cat-label{font-size:11.5px;color:var(--muted);font-weight:500}
+    .title{font-size:15px;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:4px}
+    .card-actions{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .btn{
+      display:inline-flex;align-items:center;gap:5px;
+      background:var(--tag-bg);color:var(--ink);border:1px solid var(--line-strong);
+      text-decoration:none;font-size:12.5px;font-weight:600;
+      padding:7px 13px;border-radius:9px;transition:all .15s;
+    }
+    .btn:hover{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
+
+    .empty{
+      text-align:center;color:var(--muted);font-size:13.5px;
+      background:var(--surface);border:1px dashed var(--line-strong);
+      border-radius:14px;padding:28px 16px;display:none;
+    }
+    .foot{
+      margin-top:28px;padding-top:16px;border-top:1px solid var(--line);
+      text-align:center;font-size:12px;color:var(--muted);line-height:1.6;
+    }
+    @media (max-width:420px){
+      .spot-thumb{width:88px;height:88px}
+      .thumb,.thumb-ph{width:74px;height:74px}
+      .brand{font-size:20px}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="head">
-      <img class="avatar" src="assets/avatar.jpg" alt="Mèo Lười Công Sở">
-      <div class="handle">Mèo Lười Công Sở (@vn2h.kha)</div>
-      <p class="bio">Sống sót qua 8 tiếng bằng cà phê, meme &amp; vài món đồ đỡ mệt ☕🐾</p>
+    <header class="masthead">
+      <div class="mast-top">
+        <img class="avatar" src="assets/avatar.jpg" alt="Mèo Lười Công Sở">
+        <div>
+          <div class="eyebrow">Góc chọn đồ · @vn2h.kha</div>
+          <h1 class="brand">Mèo Lười Công Sở</h1>
+        </div>
+      </div>
+      <p class="bio">Tự lọc vài món đỡ mệt lưng, đỡ buồn ngủ ở văn phòng và đồ gia dụng dùng thực tế. Bấm đúng mã số xuất hiện trong bài để xem giá Shopee hôm nay.</p>
+      <div class="socials">
+        <a class="soc-link" href="https://www.threads.com/@vn2h.kha" target="_blank" rel="noopener">Threads @vn2h.kha ↗</a>
+        <a class="soc-link" href="https://www.facebook.com/profile.php?id=61597317410217" target="_blank" rel="noopener">Fanpage Facebook ↗</a>
+      </div>
     </header>
-    <div class="search-box">
-      <input id="q" class="search" type="search" placeholder="Tìm nhanh tên món hoặc mã (vd: #145, Dreame)...">
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="q" class="search" type="search" placeholder="Tìm theo mã #149 hoặc tên món…" aria-label="Tìm sản phẩm">
+      </div>
+      <nav id="cats" class="cats" aria-label="Danh mục sản phẩm"></nav>
     </div>
-    <nav id="cats" class="cats"></nav>
+
+    <section id="spot-wrap" aria-label="Món nổi bật"></section>
+    <div id="list-head" class="section-label"><span>Danh sách chọn lọc</span><span id="count"></span></div>
     <main id="list" class="list"></main>
-    <div id="empty" class="empty">Không thấy món bạn tìm — thử từ khóa ngắn hơn nhé.</div>
+    <div id="empty" class="empty">Chưa tìm thấy món khớp từ khóa — thử xóa bớt chữ hoặc chọn mục “Tất cả” nhé.</div>
+
+    <footer class="foot">
+      Giá và khuyến mãi thay đổi theo ngày trên Shopee.<br>
+      Cập nhật danh sách: 2/12/2026
+    </footer>
   </div>
+
   <script>
-    const PRODUCTS = [{"category":"Deal hời hôm nay","hot":true,"bai":"149-xoai-say-deo-stp","code":"#149","price":"19.600đ","sold":"6k+ đã bán","title":"Xoài Sấy Dẻo STP Food 35g","note":"Chua ngọt tự nhiên chống buồn ngủ giờ chiều · 6k+ bán","image":"assets/149-xoai-say-deo-stp.jpg","url":"https://s.shopee.vn/1W18jVr2re","sub_id":"ig_20261201_03","added_at":"2026-12-01T01:50:58.562Z"},{"bai":"62-gia-do-laptop-ugreen","code":"#62","category":"Đồ bàn làm việc","hot":false,"title":"Giá đỡ laptop nhôm Ugreen","price":"Tham khảo Shopee","sold":"Chính hãng Mall","note":"Nâng tầm mắt chống gù cổ vai gáy, gấp gọn mang đi làm","image":"assets/62-gia-do-laptop-ugreen.jpg","url":"https://s.shopee.vn/9fMqReECyA","sub_id":"ig_20261130_02","added_at":"2026-11-30T12:31:15.266Z"},{"bai":"145-ghe-tua-lung-99homelive","code":"#145","category":"Đồ bàn làm việc","hot":false,"title":"Ghế Tựa Lưng Công Thái Học 99 HomeLive","price":"275.000đ","sold":"40k+ đã bán","note":"Chỉnh dáng ngồi, đỡ mỏi lưng văn phòng","image":"assets/145-ghe-tua-lung-99homelive.jpg","url":"https://s.shopee.vn/2BGpWjoVVi","sub_id":"ig_20261130_meme01","added_at":"2026-11-30T14:50:00.000Z"},{"bai":"05-dreame-h12-pro","code":"#05","category":"Đồ gia dụng","hot":false,"title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","price":"Chính hãng Dreame","sold":"Shop Mall","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
+    const PRODUCTS = [{"category":"Deal hời hôm nay","hot":true,"bai":"149-xoai-say-deo-stp","code":"#149","price":"19.600đ","sold":"6k+ đã bán","title":"Xoài Sấy Dẻo STP Food 35g","note":"Chua ngọt tự nhiên chống buồn ngủ giờ chiều","image":"assets/149-xoai-say-deo-stp.jpg","url":"https://s.shopee.vn/1W18jVr2re","sub_id":"ig_20261201_03","added_at":"2026-12-01T01:50:58.562Z"},{"bai":"62-gia-do-laptop-ugreen","code":"#62","category":"Đồ bàn làm việc","hot":false,"title":"Giá đỡ laptop nhôm Ugreen","price":"Tham khảo Shopee","sold":"Chính hãng Mall","note":"Nâng tầm mắt chống gù cổ vai gáy, gấp gọn mang đi làm","image":"assets/62-gia-do-laptop-ugreen.jpg","url":"https://s.shopee.vn/9fMqReECyA","sub_id":"ig_20261130_02","added_at":"2026-11-30T12:31:15.266Z"},{"bai":"145-ghe-tua-lung-99homelive","code":"#145","category":"Đồ bàn làm việc","hot":false,"title":"Ghế Tựa Lưng Công Thái Học 99 HomeLive","price":"275.000đ","sold":"40k+ đã bán","note":"Chỉnh dáng ngồi, đỡ mỏi lưng văn phòng","image":"assets/145-ghe-tua-lung-99homelive.jpg","url":"https://s.shopee.vn/2BGpWjoVVi","sub_id":"ig_20261130_meme01","added_at":"2026-11-30T14:50:00.000Z"},{"bai":"05-dreame-h12-pro","code":"#05","category":"Đồ gia dụng","hot":false,"title":"Máy hút bụi lau sàn khô ướt Dreame H12 Pro","price":"Chính hãng Dreame","sold":"Shop Mall","note":"Tự giặt & sấy khô con lăn khí nóng · Chọn phân loại H12 Pro","image":"assets/05-dreame-h12-pro.png","url":"https://s.shopee.vn/50b0qrgDWD","sub_id":"ig_20261130_01_fallback","added_at":"2026-11-30T14:01:00+07:00"}];
+    const spotWrap = document.getElementById('spot-wrap');
+    const listHead = document.getElementById('list-head');
     const listEl = document.getElementById('list');
     const emptyEl = document.getElementById('empty');
     const catsEl = document.getElementById('cats');
+    const countEl = document.getElementById('count');
     const qEl = document.getElementById('q');
     const CATEGORIES = ['Tất cả', ...Array.from(new Set(PRODUCTS.map(p => p.category || 'Khác')))];
     let activeCat = 'Tất cả';
 
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
     function renderCats(){
-      catsEl.innerHTML = CATEGORIES.map(c => `<button class="cat ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+      catsEl.innerHTML = CATEGORIES.map(c =>
+        '<button type="button" class="cat ' + (c === activeCat ? 'active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'
+      ).join('');
       catsEl.querySelectorAll('.cat').forEach(btn => btn.addEventListener('click', () => {
         activeCat = btn.getAttribute('data-cat');
         renderCats();
@@ -70,37 +246,74 @@
       }));
     }
 
-    function render(items){
-      listEl.innerHTML = items.map(p => `
-        <article class="card ${p.hot ? 'is-hot' : ''}">
-          ${p.image ? `<img class="thumb" src="${p.image}" alt="${p.title}" loading="lazy">` : `<div class="thumb-ph">${p.code}</div>`}
-          <div class="info">
-            <div class="badges">
-              <span class="tag">${p.code} · ${p.category || 'Đề xuất'}</span>
-              ${p.hot ? '<span class="hot-badge">🔥 Đang hot</span>' : ''}
-            </div>
-            <h2 class="title">${p.title}</h2>
-            ${(p.price || p.sold) ? `<div class="stats">${p.price ? `<span class="price">${p.price}</span>` : ''}${p.sold ? `<span class="sold">· ${p.sold}</span>` : ''}</div>` : ''}
-            <p class="note">${p.note}</p>
-            <a class="btn" href="${p.url}" target="_blank" rel="noopener">Xem giá ưu đãi Shopee →</a>
-          </div>
-        </article>`).join('');
-      emptyEl.style.display = items.length ? 'none' : 'block';
+    function statsHtml(p){
+      if (!p.price && !p.sold) return '';
+      return '<div class="stats">'
+        + (p.price ? '<span class="price">' + esc(p.price) + '</span>' : '')
+        + (p.price && p.sold ? '<span style="color:#BFB6A7">·</span>' : '')
+        + (p.sold ? '<span class="sold">' + esc(p.sold) + '</span>' : '')
+        + '</div>';
+    }
+
+    function renderSpotlight(p){
+      if (!p) { spotWrap.innerHTML = ''; return; }
+      const thumb = p.image
+        ? '<img class="spot-thumb" src="' + esc(p.image) + '" alt="' + esc(p.title) + '">'
+        : '<div class="thumb-ph">' + esc(p.code) + '</div>';
+      spotWrap.innerHTML =
+        '<div class="section-label"><span>Món mới lên tuần này</span><span>' + esc(p.category || 'Đề xuất') + '</span></div>'
+        + '<article class="spotlight">'
+        +   '<div class="spot-inner">'
+        +     thumb
+        +     '<div class="info">'
+        +       '<div class="spot-meta"><span class="code-pill">' + esc(p.code) + '</span><span class="pick-tag">Đang được hỏi nhiều</span></div>'
+        +       '<h2 class="spot-title">' + esc(p.title) + '</h2>'
+        +       statsHtml(p)
+        +       '<p class="note">' + esc(p.note) + '</p>'
+        +     '</div>'
+        +   '</div>'
+        +   '<a class="spot-cta" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener">Xem giá hôm nay trên Shopee ↗</a>'
+        + '</article>';
+    }
+
+    function renderList(items){
+      listHead.style.display = items.length ? 'flex' : 'none';
+      countEl.textContent = items.length + ' món';
+      listEl.innerHTML = items.map(p => {
+        const thumb = p.image
+          ? '<img class="thumb" src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
+          : '<div class="thumb-ph">' + esc(p.code) + '</div>';
+        return '<article class="card">'
+          + thumb
+          + '<div class="info">'
+          +   '<div class="badges"><span class="code-pill">' + esc(p.code) + '</span><span class="cat-label">' + esc(p.category || 'Đề xuất') + '</span></div>'
+          +   '<h2 class="title">' + esc(p.title) + '</h2>'
+          +   statsHtml(p)
+          +   '<p class="note">' + esc(p.note) + '</p>'
+          +   '<div class="card-actions"><a class="btn" href="' + esc(p.url) + '" target="_blank" rel="nofollow sponsored noopener">Mở trên Shopee ↗</a></div>'
+          + '</div>'
+          + '</article>';
+      }).join('');
     }
 
     function applyFilter(){
-      const k = qEl.value.trim().toLowerCase();
+      const k = qEl.value.trim().toLowerCase().replace(/^#/, '');
       const filtered = PRODUCTS.filter(p => {
         const matchCat = activeCat === 'Tất cả' || (p.category || 'Khác') === activeCat;
         const matchKw = !k || (p.code + ' ' + p.title + ' ' + p.note + ' ' + (p.category || '')).toLowerCase().includes(k);
         return matchCat && matchKw;
       });
-      render(filtered);
+      const showSpot = !k && activeCat === 'Tất cả' && filtered.length > 1;
+      const spotItem = showSpot ? (filtered.find(p => p.hot) || filtered[0]) : null;
+      const rest = spotItem ? filtered.filter(p => p !== spotItem) : filtered;
+      renderSpotlight(spotItem);
+      renderList(rest);
+      emptyEl.style.display = filtered.length ? 'none' : 'block';
     }
 
     qEl.addEventListener('input', applyFilter);
     renderCats();
-    render(PRODUCTS);
+    applyFilter();
   </script>
 </body>
 </html>
